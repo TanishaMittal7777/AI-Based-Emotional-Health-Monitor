@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero-auth">
+  <div class="hero-copy">
+    <p class="eyebrow">A gentle daily check-in</p>
+    <h1>Notice how you're<br>really doing.</h1>
+    <p class="hero-sub">MindPulse listens to a few lines you write, reads the emotional
+      tone with a trained AI model, and quietly tracks your patterns over time —
+      so you can catch a rough patch before it grows.</p>
+  </div>
+
+  <div class="auth-card">
+    <h2>Start a session</h2>
+    <p class="muted">Enter any name to begin — no signup, all data stays local.</p>
+    <form method="POST" action="{{ url_for('login') }}">
+      <label for="username">Your name</label>
+      <input type="text" id="username" name="username" placeholder="e.g. Tanisha" required autofocus>
+      <button type="submit" class="btn-primary">Enter MindPulse</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

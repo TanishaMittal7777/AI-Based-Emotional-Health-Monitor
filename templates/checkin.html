@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Check-in{% endblock %}
+{% block content %}
+<section class="checkin-layout">
+  <div class="checkin-card">
+    <p class="eyebrow">Today's check-in</p>
+    <h1>How are you, really?</h1>
+    <p class="muted">Write a couple of sentences about your day, your thoughts, or how you're feeling right now.</p>
+
+    <form method="POST" action="{{ url_for('checkin') }}">
+      <textarea name="entry_text" rows="5" placeholder="e.g. Work has been a lot this week, I feel behind on everything..." required>{% if result %}{% endif %}</textarea>
+      <button type="submit" class="btn-primary">Analyze my mood</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box mood-{{ result.mood|lower }}">
+      <div class="result-top">
+        <span class="mood-pill">{{ result.mood }}</span>
+        <span class="confidence">{{ result.confidence }}% confidence</span>
+      </div>
+      <p class="sentiment-line">Sentiment: <strong>{{ result.sentiment_label }}</strong> (score {{ result.sentiment_score }})</p>
+      <h3>A few gentle suggestions</h3>
+      <ul class="tips-list">
+        {% for tip in result.tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="recent-panel">
+    <h2>Recent entries</h2>
+    {% if entries %}
+    <ul class="entry-list">
+      {% for e in entries %}
+      <li class="entry-item mood-{{ e.mood|lower }}">
+        <div class="entry-meta">
+          <span class="mood-pill small">{{ e.mood }}</span>
+          <span class="entry-date">{{ e.created_at[:16].replace('T', ' ') }}</span>
+        </div>
+        <p class="entry-text">{{ e.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="link-arrow" href="{{ url_for('dashboard') }}">View full dashboard →</a>
+    {% else %}
+    <p class="muted">No entries yet. Your first check-in will appear here.</p>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,232 @@
+/* ------------------------------------------------------------
+   MindPulse — calm, low-stimulation wellness theme
+   Palette: misty sage background, deep teal ink, soft apricot accent
+------------------------------------------------------------- */
+
+:root {
+  --bg: #EEF3F1;
+  --surface: #FFFFFF;
+  --ink: #23342F;
+  --ink-soft: #5B6E68;
+  --teal: #3E7C6E;
+  --teal-dark: #2A5A50;
+  --apricot: #E8A87C;
+  --line: #DCE6E1;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(35, 52, 47, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Work Sans', sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 0.4em 0;
+}
+
+h1 { font-size: 2.4rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; }
+
+.muted { color: var(--ink-soft); }
+
+a { color: var(--teal-dark); }
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+.brand-pulse { color: var(--apricot); display: inline-flex; }
+.pulse-svg { width: 44px; height: 20px; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.95rem; }
+.nav-links a { text-decoration: none; color: var(--ink-soft); font-weight: 500; }
+.nav-links a:hover { color: var(--teal-dark); }
+.nav-user { color: var(--ink); font-weight: 600; }
+.nav-logout { color: var(--apricot) !important; }
+
+/* Layout */
+.page { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  padding: 28px 24px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* --- Auth / Hero --- */
+.hero-auth {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 32px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: var(--teal-dark);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.hero-sub { max-width: 46ch; color: var(--ink-soft); }
+
+.auth-card, .checkin-card, .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #FBFCFB;
+  color: var(--ink);
+  resize: vertical;
+}
+input[type="text"]:focus, textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  margin-top: 16px;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-primary:focus-visible { outline: 3px solid var(--apricot); outline-offset: 2px; }
+
+/* --- Check-in page --- */
+.checkin-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.result-box {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #F5F8F6;
+  border-left: 4px solid var(--teal);
+}
+.result-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.mood-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.mood-pill.small { padding: 2px 10px; font-size: 0.72rem; }
+.confidence { font-size: 0.85rem; color: var(--ink-soft); }
+.sentiment-line { margin: 6px 0 14px; }
+.tips-list { margin: 0; padding-left: 20px; }
+.tips-list li { margin-bottom: 6px; }
+
+/* mood accent colors */
+.mood-happy { border-left-color: #3E7C6E; }
+.mood-happy .mood-pill { background: #3E7C6E; }
+.mood-sad { border-left-color: #7FA6C4; }
+.mood-sad .mood-pill { background: #7FA6C4; }
+.mood-anxious { border-left-color: #B79FD1; }
+.mood-anxious .mood-pill { background: #B79FD1; }
+.mood-stressed { border-left-color: #E8A87C; }
+.mood-stressed .mood-pill { background: #E8A87C; }
+.mood-angry { border-left-color: #C4756F; }
+.mood-angry .mood-pill { background: #C4756F; }
+.mood-neutral { border-left-color: #B7B7A4; }
+.mood-neutral .mood-pill { background: #B7B7A4; }
+
+.recent-panel { padding-top: 6px; }
+.entry-list { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.entry-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.entry-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.entry-date { font-size: 0.75rem; color: var(--ink-soft); }
+.entry-text { margin: 0; font-size: 0.9rem; color: var(--ink); }
+.link-arrow { font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+
+/* --- Dashboard --- */
+.dash-header { margin-bottom: 22px; }
+.alert-banner {
+  background: #FCEFE7;
+  border: 1px solid var(--apricot);
+  color: #7A4A22;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 0.92rem;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.table-card table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.table-card th, .table-card td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.entry-text-cell { max-width: 320px; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .hero-auth, .checkin-layout, .dash-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 16px 20px; }
+  .page { padding: 32px 16px 60px; }
+}

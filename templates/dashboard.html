@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+  <div class="dash-header">
+    <p class="eyebrow">Your patterns</p>
+    <h1>Mood dashboard</h1>
+  </div>
+
+  {% if flagged %}
+  <div class="alert-banner">
+    <strong>Heads up:</strong> your recent check-ins have leaned negative for a few days in a row.
+    Consider talking to someone you trust or a professional. {{ crisis_note }}
+  </div>
+  {% endif %}
+
+  {% if entries %}
+  <div class="dash-grid">
+    <div class="card chart-card">
+      <h2>Sentiment trend</h2>
+      <canvas id="trendChart" height="220"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h2>Mood distribution</h2>
+      <canvas id="pieChart" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <h2>Entry history</h2>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Mood</th><th>Confidence</th><th>Sentiment</th><th>Text</th></tr>
+      </thead>
+      <tbody>
+        {% for e in entries|reverse %}
+        <tr>
+          <td>{{ e.created_at[:16].replace('T', ' ') }}</td>
+          <td><span class="mood-pill small mood-{{ e.mood|lower }}">{{ e.mood }}</span></td>
+          <td>{{ (e.confidence * 100) | round(1) }}%</td>
+          <td>{{ e.sentiment_score }}</td>
+          <td class="entry-text-cell">{{ e.text }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No check-ins yet. Head to the <a href="{{ url_for('checkin') }}">Check-in</a> page to log your first entry.</p>
+  {% endif %}
+</section>
+
+{% if entries %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  const labels = {{ chart_labels | tojson }};
+  const scores = {{ chart_scores | tojson }};
+  const moodCounts = {{ mood_counts | tojson }};
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Sentiment score',
+        data: scores,
+        borderColor: '#3E7C6E',
+        backgroundColor: 'rgba(62,124,110,0.12)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 3,
+      }]
+    },
+    options: {
+      scales: { y: { min: -1, max: 1 } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(moodCounts),
+      datasets: [{
+        data: Object.values(moodCounts),
+        backgroundColor: ['#3E7C6E', '#E8A87C', '#7FA6C4', '#C4756F', '#B79FD1', '#B7B7A4']
+      }]
+    },
+  });
+</script>
+{% endif %}
+{% endblock %}
